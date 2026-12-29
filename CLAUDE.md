@@ -15,10 +15,10 @@ This applies to: `git` (add, commit, push, pull, branch, force-push, anything), 
 - **Hosting:** GitHub Pages, auto-built by `.github/workflows/hugo.yml` on push to `main`. Hugo version pinned in the workflow file.
 - **Custom domain:** `mikeyjarrell.com`, locked in `static/CNAME` (committed) and confirmed in repo Settings → Pages.
 
-## Private projects (refi, dashboard, travel, cvd-progress)
+## Private projects (dashboard, travel, cvd-progress)
 
 > **Working again as of 2026-08-31: the account moved to GitHub Pro, which serves Pages
-> from private repos.** `mikeyjarrell.com/refi`, `/dashboard`, and `/travel` serve through
+> from private repos.** `mikeyjarrell.com/dashboard` and `/travel` serve through
 > the passthrough again (verified by loading them). If the Pro plan ever lapses this breaks
 > the way it did on 2026-08-01: GitHub Free will not serve Pages from a private repo, the
 > API keeps reporting the site as `"built"`, and nothing looks wrong until you load a page.
@@ -32,7 +32,7 @@ These live in a **separate private repo: `MikeyJarrell/mikeyjarrell-private`** (
 
 ### How the redirect works
 
-1. Visitor goes to `mikeyjarrell.com/refi` (or `/dashboard`, `/travel`).
+1. Visitor goes to `mikeyjarrell.com/dashboard` (or `/travel`).
 2. The public Website doesn't have that path → GitHub serves Hugo's 404 page.
 3. The 404 page is **`layouts/404.html`** in this repo — it contains JS that detects whether the requested path is one of the "passthroughs" and, if so, `location.replace`s to `/mikeyjarrell-private/<path>/`.
 4. `mikeyjarrell.com/mikeyjarrell-private/<path>/` is served by the **private repo's** GitHub Pages, surfaced under the user-level domain.
@@ -43,7 +43,7 @@ When a user has a custom domain on a user-level GitHub Pages repo (`<username>.g
 
 ### Caveat
 
-The 404-redirect approach means the HTTP status for `mikeyjarrell.com/refi` is technically **404** before the JS fires. Invisible to users (the redirect is instant) but it shows up in SEO crawls / analytics. Doesn't matter for unlinked private content.
+The 404-redirect approach means the HTTP status for `mikeyjarrell.com/dashboard` is technically **404** before the JS fires. Invisible to users (the redirect is instant) but it shows up in SEO crawls / analytics. Doesn’t matter for unlinked private content.
 
 ### Adding a new private project
 
@@ -56,6 +56,8 @@ The 404-redirect approach means the HTTP status for `mikeyjarrell.com/refi` is t
 ### Travel wishlist sub-project
 
 The travel wishlist at `mikeyjarrell.com/travel` is hand-built static HTML (no Hugo) living in `~/Documents/GitHub/mikeyjarrell-private/travel/`. **Before adding or modifying a destination, read `~/Documents/GitHub/mikeyjarrell-private/travel/CLAUDE.md`** — it documents the page structure, the per-destination YAML format, the Pexels photo fetcher (`_scripts/fetch_photos.py`), and the alphabetical card-insertion convention on the index. Don't reverse-engineer the format from existing pages each time; the recipe is written down.
+
+On December 29, 2026 this repository’s history was rewritten: a clone or a branch made before that date cannot be merged, so clone again.
 
 ## Repo conventions
 
@@ -108,8 +110,8 @@ When tweaking favicon (different letters, colors, etc.):
 
 ## When something goes wrong
 
-- **`mikeyjarrell.com/refi` returns plain "Page not found"** instead of redirecting → the `passthroughs` array in `layouts/404.html` doesn't include `refi`, or the build hasn't redeployed yet (wait 60s for GitHub Actions).
-- **`mikeyjarrell.com/mikeyjarrell-private/refi/` 404s** → check the private repo on github.com: is GitHub Pages enabled? Is the source set to `main` branch root? Has it built (check Actions tab)?
-- **`mikeyjarrell.github.io/mikeyjarrell-private/refi/` 301s to `mikeyjarrell.com/...`** → that's normal and expected. GitHub redirects github.io URLs to the custom domain. Working as intended.
+- **`mikeyjarrell.com/dashboard` returns plain “Page not found”** instead of redirecting → the `passthroughs` array in `layouts/404.html` doesn’t include `dashboard`, or the build hasn’t redeployed yet (wait 60s for GitHub Actions).
+- **`mikeyjarrell.com/mikeyjarrell-private/dashboard/` 404s** → check the private repo on github.com: is GitHub Pages enabled? Is the source set to `main` branch root? Has it built (check Actions tab)?
+- **`mikeyjarrell.github.io/mikeyjarrell-private/dashboard/` 301s to `mikeyjarrell.com/...`** → that’s normal and expected. GitHub redirects github.io URLs to the custom domain. Working as intended.
 - **Custom domain not resolving** → check `static/CNAME` matches `mikeyjarrell.com` AND the repo Settings → Pages has it set.
 - **Theme appears to revert favicon to UCSD** → the override at `layouts/partials/header.html` got lost or has the wrong path; Hugo falls back to the theme's `themes/academimal/layouts/partials/header.html` which still references `/ucsd_favicon.ico`.

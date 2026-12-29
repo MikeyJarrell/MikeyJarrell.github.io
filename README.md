@@ -166,6 +166,6 @@ If you're an AI assistant helping someone set up this site, here's the context y
 - **Config:** `config.toml`. `relativeURLs = true` is set. No `baseURL` — the GitHub Actions workflow injects it at build time via `--baseURL`.
 - **Custom domain:** `static/CNAME` contains the apex domain. GitHub Pages reads it on deploy.
 - **Deploy:** Push to `main` triggers `.github/workflows/hugo.yml`. The workflow installs Hugo, builds the site, and publishes `public/` to GitHub Pages. Don't commit `public/` — it's gitignored.
-- **Private content:** Some directories that appear at `mikeyjarrell.com/<name>` (e.g. `/refi`, `/dashboard`) live in a separate **private** repo and are served via meta-refresh redirects from `static/<name>/index.html`. Don't be confused if you see those redirect stubs — they're intentional.
+- **Private content:** Some directories that appear at `mikeyjarrell.com/<name>` (e.g. `/travel`, `/dashboard`) live in a separate **private** repo and are served via meta-refresh redirects from `static/<name>/index.html`. Don’t be confused if you see those redirect stubs — they’re intentional.
 
 When helping with edits, prefer editing existing files over creating new ones. The repo conventions are simple: Markdown for text, YAML for structured lists, the `static/` directory for everything that should be served as-is.
