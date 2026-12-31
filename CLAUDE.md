@@ -26,7 +26,7 @@ This applies to: `git` (add, commit, push, pull, branch, force-push, anything), 
 > **`/cvd-progress`** (added 2026-11-06) is the lead and heart disease project’s weekly progress dashboard. Its page is written by `plan/progress-weekly-code/build.py` in the `cvd` repo and pushed to the private repo’s `cvd-progress/` folder by `publish.sh` there; it is in the `passthroughs` list.
 >
 > **`/ducking` no longer uses this route.** It is served directly from
-> `static/ducking/index.html` and is removed from the `layouts/404.html` passthrough list.
+> `static/ducking/index.html` and is removed from the `layouts/404.html` passthrough list. It goes to the project’s GitHub page, because the web app was retired on December 31, 2026.
 
 These live in a **separate private repo: `MikeyJarrell/mikeyjarrell-private`** (cloned at `~/Documents/GitHub/mikeyjarrell-private`). It has its own GitHub Pages enabled (deploy from `main`, root). Its content was intended to be publicly *accessible by URL* but not visible in the public repo source — note that this was always obscurity, not privacy.
 
